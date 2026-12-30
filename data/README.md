@@ -1,4 +1,40 @@
-# Dataset Overview - Heart Failure Clinical Records
+# 1. Tree-Based Models - Data & Feature Engineering Summary
+
+Summary of the retail transaction dataset, data-cleaning rules, anomaly handling, and customer-level feature engineering used before tree-based modelling. Note that no model evaluation tables or confusion matrices were included in the pasted output, so those sections are marked for insertion once exported.
+
+## Dataset Overview
+
+* **Raw shape:** 525,461 rows × 8 columns (`Invoice`, `StockCode`, `Description`, `Quantity`, `InvoiceDate`, `Price`, `Customer ID`, `Country`)
+* **Observation window:** `2009-12-01 07:45:00` to `2010-12-09 20:01:00` (373 days, 12 hours, 16 minutes span)
+* **Missingness in raw data:** `Customer ID` has 417,534 non-null entries (107,927 missing, filled as `Unknown` when `Return` was added); `Description` has 522,533 non-null entries
+* **Raw numeric ranges:** `Quantity` from `-9600` to `19152` (mean `10.34`, std `107.42`); `Price` from `-53594.36` to `25111.09` (mean `4.69`, std `146.13`)
+* **Post-cleaning line-item shape:** 521,771 rows × 10 columns (adding `Return` and `ProductAmount`), further filtered to 520,190 rows after removing non-product/adjustment entries
+* **Customer-level aggregation:** 4,341 raw customer IDs in recency/tenure tables; 4,340 customers in final feature tables (`UK`: 92.01% = `1`, 7.99% = `0`; `unique_stock_codes` mean `63.40`, median `38`, max `1,748`)
+
+## Cleaning & Anomaly Handling
+
+| Step / Category | Observed Signal | Action / Notes |
+| --- | --- | --- |
+| **Returns & types** | `InvoiceDate` parsed to `datetime64[ns]`; `Return` binary flag added | Negative quantities/credits (`C...` invoices) tracked alongside positive sales |
+| **Bad-debt adjustments** | `StockCode` `B` (`Adjust bad debt`, e.g., `-53594.36`, `-44031.79`, `-38925.87`) | Flagged as accounting adjustments rather than product demand |
+| **Zero-price / missing descriptions** | 3,687 rows with `Price == 0.0` (`Return`: 2,121 `1`s, 1,566 `0`s; only 25 rows / 0.68% have `Customer ID`) | High missing/unattributed rate; kept out of clean customer spend |
+| **Postage & fees** | `DOT` (376), `POST` (26), `AMAZONFEE` (8), `C2` (136) | Non-merchandise charges/carriage separated from core basket metrics |
+| **Manual & bank charges** | `M` (339, mean price `632.44`), `BANK CHARGES` (25/38 depending on filter, 65 in return/fee slice) | Isolated to prevent distortion of unit-price distributions |
+| **Staff adjustments** | `ADJUST` (67), `ADJUST2` (3), `D` (Discount, 100), `S` (SAMPLES, 41) | Audited before final 520,190-row subset |
+
+## Engineered Features (Customer Level)
+
+* **Temporal:** `latest_invoice_date`, `first_invoice_date`, `recency_days`, `tenure_days`
+* **Volume & basket:** `total_invoices`, `total_quantity`, `quantity_std`, `mean_quantity`, `total_spend`, `max_spend`, `mean_spend`
+* **Assortment & geography:** `unique_stock_codes`, `UK` indicator, `Site-wide` indicator (multi-country customers noted, e.g., `12417.0`, `12422.0`, `12423.0`, `12431.0`, `12745.0`)
+
+## Model Evaluations (Pending Export)
+
+* Add the training, validation, and testing tables (confusion matrices, ROC-AUC, F1, accuracy, and log loss) for your tree-based models here once generated, for example, `results/tree-model-evaluations.md`.
+
+
+
+# 2. Dataset Overview - Heart Failure Clinical Records
 
 This document records the schema, correlation findings, feature-selection rules, and governance boundaries for the heart failure mortality cohort used in `heart-failure-mortality-mlp`. The dataset is sourced from the UCI Machine Learning Repository: [Heart Failure Clinical Records](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
 
