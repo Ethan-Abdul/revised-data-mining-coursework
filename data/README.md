@@ -1,4 +1,4 @@
-# Dataset Overview — Heart Failure Clinical Records
+# Dataset Overview - Heart Failure Clinical Records
 
 This document records the schema, correlation findings, feature-selection rules, and governance boundaries for the heart failure mortality cohort used in `heart-failure-mortality-mlp`. The dataset is sourced from the UCI Machine Learning Repository: [Heart Failure Clinical Records](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
 
