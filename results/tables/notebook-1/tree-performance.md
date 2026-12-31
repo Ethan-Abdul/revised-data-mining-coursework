@@ -1,6 +1,14 @@
 # Tree-Based Models - Evaluation & Comparison
 
-Performance summary across training, validation, and testing splits for the Decision Tree, Random Forest, and Gradient-Boosted Tree models.
+Performance summary across training, validation, and testing splits for the Decision Tree, Random Forest, and Gradient-Boosted Tree models predicting the engineered `Site-wide` target variable.
+
+## Target Variable & Feature Context
+
+* **Target (`Site-wide`):** Binary indicator derived from a unique `StockCode` count threshold (`1` if a customer purchases `>= 80` unique `StockCode`s, indicating a "Site-wide" spender; `0` if `< 80`).
+* **Feature matrix (`features.head()`):** Customer-level table keyed by `Customer ID`, containing `recency_days`, `tenure_days`, `total_invoices`, `total_quantity`, `quantity_std`, `mean_quantity`, `total_spend`, `max_spend`, `mean_spend`, `UK`, and the `Site-wide` target (for example, `12349.0` is labelled `1`, while `12346.0`, `12347.0`, `12348.0`, and `12351.0` are labelled `0`).
+* **Threshold ambiguity & risk:** A single `StockCode`-count cutoff (`>= 80`) does not guarantee true cross-category breadth:
+  * **Single-theme high volume:** A buyer devoted to one franchise (such as *Star Wars* merchandise) can purchase `>= 80` unique `StockCode`s without spanning diverse domains.
+  * **Broad low volume:** A buyer purchasing a reptile heat lamp, a guitar pedal, a soldering iron, a digital spirit level, and a passport holder can show wider category diversity yet still purchase `< 80` unique StockCodes and be labelled `0`.
 
 ## Model Evaluation Tables
 
@@ -26,6 +34,6 @@ Performance summary across training, validation, and testing splits for the Deci
 
 ## Key Findings
 
-* **Decision Tree (least competitive overall):** Records the most test errors (48 total), the lowest test accuracy (88.9%), and the highest test Log Loss (3.99). Validation accuracy drops to 87.6% with Log Loss rising to 4.48.
-* **Random Forest (middle ground):** Improves precision and overall test accuracy (90.6%, F1 = 0.80, ROC-AUC = 0.86) by curbing false positives relative to a single tree, though recall drops to 0.76 and validation performance is the softest of the three (87.3% accuracy, 0.81 ROC-AUC, 4.57 Log Loss).
-* **Gradient-Boosted Tree (strongest overall):** Achieves the fewest test misclassifications (32 total) and leads across ROC-AUC (0.88 test / 0.86 val / 0.88 train), F1 (0.84 test / 0.79 val / 0.83 train), accuracy (93.0% test / 90.0% val / 92.0% train), and Log Loss (2.66 test / 3.74 val / 2.88 train), showing the strongest calibration and generalisation on unseen data.
+- **Decision Tree (least competitive overall):** Records the most test errors (48 total), the lowest test accuracy (88.9%), and the highest test Log Loss (3.99). Validation accuracy drops to 87.6% with Log Loss rising to 4.48.
+- **Random Forest (middle ground):** Improves precision and overall test accuracy (90.6%, F1 = 0.80, ROC-AUC = 0.86) by curbing false positives relative to a single tree, though recall drops to 0.76 and validation performance is the softest of the three (87.3% accuracy, 0.81 ROC-AUC, 4.57 Log Loss).
+- **Gradient-Boosted Tree (strongest overall):** Achieves the fewest test misclassifications (32 total) and leads across ROC-AUC (0.88 test / 0.86 val / 0.88 train), F1 (0.84 test / 0.79 val / 0.83 train), accuracy (93.0% test / 90.0% val / 92.0% train), and Log Loss (2.66 test / 3.74 val / 2.88 train), showing the strongest calibration and generalisation on unseen data.
