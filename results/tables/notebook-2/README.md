@@ -1,6 +1,6 @@
 # Evaluation Tables
 
-Tabular summaries of validation threshold sweeps, operating-point confusion matrices, and final mortality-prediction metrics for `heart-failure-mortality-mlp`.
+Tabular summaries of validation threshold sweeps, operating-point confusion matrices, and final mortality-prediction metrics for `revised-coursework-notebook-2.ipynb`.
 
 ## Files
 
