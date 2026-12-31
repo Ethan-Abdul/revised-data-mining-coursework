@@ -1,6 +1,6 @@
 # MLP Models - Threshold Evaluation
 
-Validation threshold sweeps and operating-point confusion matrices for the three Multi-Layer Perceptron models (all exclude `sex`). Original validation thresholds were favoured over `0.95x` scaled thresholds.
+Validation threshold sweeps and operating-point confusion matrices for the three Multi-Layer Perceptron models (all excluding `sex`). Original validation thresholds were favoured over `0.95x` scaled thresholds.
 
 ## 1. MLP Log Loss (Early-Stopping, `AUC = 0.749`)
 
@@ -36,4 +36,3 @@ Validation threshold sweeps and operating-point confusion matrices for the three
 
 * **Confusion Matrix (`[[TP, FN], [FP, TN]]` at `0.233`):** `[[15, 5], [16, 24]]`
 * **Final summary metrics:** Recall `0.75`, Precision `0.484`, MCC `0.330`
-```[cite: 3, 4]
