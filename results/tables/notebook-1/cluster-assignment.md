@@ -1,8 +1,10 @@
-# Cluster Assignments - Notebook 1
+# Cluster Assignments
 
 Comparison of customer segments with one-time buyers included (N = 4,340) versus removed (N = 3,095).
 
-## Inclusion of One-Time Buyers
+## Inclusion of One-Time Buyers (Figure 13)
+
+<img width="800" height="800" alt="figure_13" src="https://github.com/user-attachments/assets/28ee732c-fe8b-4f92-b433-59f85d0b7180" />
 
 | Cluster | Centre `(x, y, z)` | Count | Proportion | Colour | Customer Spending Type |
 | --- | --- | --- | --- | --- | --- |
@@ -11,7 +13,9 @@ Comparison of customer segments with one-time buyers included (N = 4,340) versus
 | 2 | `(-0.36, 0.57, 0.23)` | 1,353 | 31.2% | Green | Occasional / Frequent Repeat Buyers |
 | 3 | `(-0.38, -0.88, -0.71)` | 1,253 | 28.9% | Purple | Active New Spenders |
 
-## Removal of One-Time Buyers
+## Removal of One-Time Buyers (Figure 17)
+
+<img width="800" height="800" alt="figure_17" src="https://github.com/user-attachments/assets/1d916e9c-526f-47aa-9a42-cb9c4bd5a187" />
 
 | Cluster | Centre `(x, y, z)` | Count (Δ) | Proportion (Δ) | Colour | Customer Spending Type |
 | --- | --- | --- | --- | --- | --- |
